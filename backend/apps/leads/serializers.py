@@ -1,5 +1,7 @@
 """Serializers for Lead CRUD and validation."""
+from datetime import datetime
 import re
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from .models import Lead
 
@@ -81,7 +83,8 @@ class LeadSerializer(serializers.ModelSerializer):
         latest = self._get_latest_analysis(obj)
         return latest.recommended_action if latest else None
 
-    def get_last_analyzed_at(self, obj: Lead):
+    @extend_schema_field(serializers.DateTimeField(allow_null=True))
+    def get_last_analyzed_at(self, obj: Lead) -> datetime | None:
         if hasattr(obj, "last_analyzed_at"):
             return obj.last_analyzed_at
         latest = self._get_latest_analysis(obj)
