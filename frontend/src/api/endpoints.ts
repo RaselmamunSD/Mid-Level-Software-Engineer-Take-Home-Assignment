@@ -42,6 +42,21 @@ export const authApi = {
     const { data } = await apiClient.patch<User>("/auth/me/", { full_name });
     return data;
   },
+  requestPasswordReset: async (email: string) => {
+    const { data } = await apiClient.post<{ detail: string; dev_reset_url?: string }>(
+      "/auth/password-reset/",
+      { email }
+    );
+    return data;
+  },
+  confirmPasswordReset: async (uid: string, token: string, new_password: string) => {
+    const { data } = await apiClient.post<{ detail: string }>("/auth/password-reset/confirm/", {
+      uid,
+      token,
+      new_password,
+    });
+    return data;
+  },
 };
 
 export const leadsApi = {
