@@ -90,8 +90,14 @@ def _extract_gemini_text(payload: dict) -> str:
 
 def call_gemini_api(lead: Lead) -> tuple[AIAnalysisResult, str]:
     """Call Gemini API with structured JSON output and validate the response."""
-    api_key = getattr(settings, "GEMINI_API_KEY", "").strip()
-    model_name = getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash").strip()
+    api_key = getattr(settings, "GEMINI_API_KEY", "").strip().strip('"').strip("'")
+    model_name = (
+        getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash-lite")
+        .strip()
+        .strip('"')
+        .strip("'")
+        or "gemini-3.5-flash-lite"
+    )
     timeout = getattr(settings, "AI_REQUEST_TIMEOUT_SECONDS", 20)
 
     if not api_key:
@@ -124,13 +130,21 @@ def call_gemini_api(lead: Lead) -> tuple[AIAnalysisResult, str]:
         logger.warning("Gemini API request timed out for lead_id=%s", lead.id)
         raise AIProviderError("AI analysis request timed out. Please try again.", code="timeout") from exc
     except httpx.HTTPStatusError as exc:
+        provider_detail = ""
+        try:
+            err_json = exc.response.json()
+            provider_detail = str(err_json.get("error", {}).get("message", "")).strip()
+        except ValueError:
+            provider_detail = ""
         logger.warning(
-            "Gemini API returned HTTP %s for lead_id=%s",
+            "Gemini API returned HTTP %s for lead_id=%s (%s)",
             exc.response.status_code,
             lead.id,
+            provider_detail or "no error detail",
         )
+        hint = f": {provider_detail[:180]}" if provider_detail else "."
         raise AIProviderError(
-            f"AI provider returned an error (HTTP {exc.response.status_code}).",
+            f"AI provider returned an error (HTTP {exc.response.status_code}){hint}",
             code="provider_error",
         ) from exc
     except (httpx.HTTPError, ValueError) as exc:

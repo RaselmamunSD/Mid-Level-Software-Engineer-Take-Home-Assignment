@@ -202,7 +202,7 @@ See `.env.example` and `backend/.env.example`:
 - `DJANGO_SECRET_KEY`: Django cryptographic signing key
 - `DJANGO_DEBUG`: `True` for local dev, `False` in production
 - `DATABASE_URL`: PostgreSQL connection string (`postgres://user:pass@host:5432/dbname`)
-- `GEMINI_API_KEY` / `GEMINI_MODEL`: Google Gemini API key and model (default `gemini-2.5-flash`; `OPENAI_API_KEY` / `OPENAI_MODEL` also supported as aliases)
+- `GEMINI_API_KEY` / `GEMINI_MODEL`: Google Gemini API key and model (default `gemini-3.5-flash-lite`; `OPENAI_API_KEY` / `OPENAI_MODEL` also supported as aliases)
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `SALES_TEAM_EMAIL`: Resend credentials and sales recipient
 - `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`: Allowed frontend origins
 

@@ -193,7 +193,7 @@ SPECTACULAR_SETTINGS = {
 
 # AI Configuration (Gemini API)
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or os.environ.get("OPENAI_MODEL") or "gemini-2.5-flash"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or os.environ.get("OPENAI_MODEL") or "gemini-3.5-flash-lite"
 AI_REQUEST_TIMEOUT_SECONDS = int(os.environ.get("AI_REQUEST_TIMEOUT_SECONDS", "20"))
 
 # Resend Notification Configuration
