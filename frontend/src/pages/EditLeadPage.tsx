@@ -63,8 +63,8 @@ export function EditLeadPage() {
             defaultValues={{
               name: leadQuery.data.name,
               email: leadQuery.data.email,
-              phone: leadQuery.data.phone,
-              company: leadQuery.data.company,
+              phone: leadQuery.data.phone || "",
+              company: leadQuery.data.company || "",
               message: leadQuery.data.message,
               status: leadQuery.data.status,
             }}
